@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EasySeal Endobag</title>
+<meta name="description" content="EasySeal Endobag by A.G Medicals: sterile, ready-to-use laparoscopic specimen retrieval bags made in Egypt, in four sizes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, confident, calm — a surgical supplier, not a startup
+   IDEA: the sterile pack itself — clear bag on deep surgical blue, dashed "seal" outlines from the video
+   PICTURE: the brand's own 30-second film in a tall frame, beside the name
+   COLOUR and TYPE: navy #0a2a4f + ocean #155e95 + teal accent #20b2b8, white; Montserrat 800 + Inter
+   LAYOUT: blue first screen, white sections, interactive size picker, order form that writes a WhatsApp message */
+:root{color-scheme:light dark;--navy:#0a2a4f;--ocean:#155e95;--teal:#20b2b8;--tealD:#0f7f86;
+ --bg:light-dark(#ffffff,#08182c);--soft:light-dark(#eef6fa,#0e2440);--ink:light-dark(#0c2238,#e7f1f8);--mute:light-dark(#4b6275,#a9c0d2);--line:light-dark(#d3e3ec,#1f3a58);--card:light-dark(#ffffff,#0f2744)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800}
+h3{font-size:20px;font-weight:600}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;margin:.6em 0 0}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(8,30,58,.92);backdrop-filter:blur(8px);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px Montserrat,sans-serif}
+.logo img{width:40px;height:40px;border-radius:50%;background:#fff;object-fit:cover}
+.links{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;opacity:.9}
+.links a:hover{background:rgba(255,255,255,.1);opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:0;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn.pri{background:var(--teal);color:#04222a}
+.btn.pri:hover{background:#2cc8ce}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.btn.wa{background:#25d366;color:#05301a}
+.btn svg{width:20px;height:20px}
+:focus-visible{outline:3px solid #ffc94d;outline-offset:3px}
+@media(max-width:760px){.links{display:none}}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 85% 20%,#1f78b4 0%,var(--ocean) 35%,var(--navy) 80%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:800;letter-spacing:-.02em}
+.hero h1 span{display:block;color:#7fe0e3}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:#d6e8f5;max-width:34ch;margin:18px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;padding:0;list-style:none;color:#cfe5f3;font-size:15px}
+.facts li{display:flex;gap:8px;align-items:center}
+.facts svg{width:18px;height:18px;color:#7fe0e3;flex:none}
+.film{position:relative;justify-self:center;width:min(100%,360px);aspect-ratio:320/446;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.18)}
+.film video{width:100%;height:100%;object-fit:cover;display:block;background:#0a2a4f}
+.film button{position:absolute;inset-inline-end:12px;bottom:12px;min-height:44px;padding:8px 14px;border-radius:999px;border:0;background:rgba(5,25,45,.75);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.seal{position:absolute;inset:auto -60px -80px auto;width:320px;height:320px;border:3px dashed rgba(127,224,227,.25);border-radius:40px;transform:rotate(12deg);pointer-events:none}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.film{width:min(100%,320px)}}
+/* why */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:32px}
+.why div{background:var(--soft);border-radius:18px;padding:22px}
+.why svg{width:30px;height:30px;color:var(--tealD);margin-bottom:10px}
+.why p{margin:.4em 0 0;color:var(--mute)}
+/* sizes */
+.sizes{background:var(--soft)}
+.picker{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 20px}
+.picker button{min-height:48px;min-width:64px;padding:10px 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 17px Montserrat,sans-serif;cursor:pointer}
+.picker button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.panel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);background:var(--card);border-radius:24px;padding:clamp(18px,3vw,36px);border:1px solid var(--line);align-items:center}
+.shot{background:linear-gradient(160deg,#1a6aa3,#0a2a4f);border-radius:18px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;position:relative}
+.shot img{max-width:82%;max-height:86%;object-fit:contain;border-radius:8px;transition:opacity .25s}
+.shot .dims{position:absolute;inset-inline-start:14px;top:14px;background:rgba(255,255,255,.92);color:#0a2a4f;font:800 15px Montserrat,sans-serif;padding:6px 12px;border-radius:999px}
+.panel h3{font-size:clamp(26px,3vw,34px);font-weight:800}
+.panel .sub{color:var(--tealD);font-weight:600;margin:.3em 0 1em}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0}
+.specs dt{color:var(--mute);font-size:15px}.specs dd{margin:0;font-weight:500}
+.panel .btn{margin-top:22px}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.compare th:nth-child(4),.compare td:nth-child(4){display:none}.compare{font-size:14px}}
+.compare{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px}
+.compare th,.compare td{text-align:start;padding:12px 10px;border-bottom:1px solid var(--line)}
+.compare th{color:var(--mute);font-weight:600}
+.compare td:first-child{font-weight:700;white-space:nowrap}
+@media(max-width:700px){.panel{grid-template-columns:1fr}.shot{max-height:300px;aspect-ratio:4/3}}
+/* how to use */
+.howto .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
+.howto .film{justify-self:start;width:min(100%,380px);aspect-ratio:9/16;box-shadow:0 20px 40px rgba(10,42,79,.25),0 0 0 1px var(--line)}
+.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:8px;counter-reset:st}
+.steps button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;min-height:56px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:start;cursor:pointer;counter-increment:st}
+.steps button::before{content:counter(st);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--tealD);font:800 15px Montserrat,sans-serif}
+.steps button:hover{border-color:var(--teal)}
+.steps button[aria-current=true]{border-color:var(--navy);background:var(--navy);color:#fff}
+.steps button[aria-current=true]::before{background:var(--teal);color:#04222a}
+.steps b{display:block;font-weight:600}.steps small{display:block;color:var(--mute);font-size:14px}
+.steps button[aria-current=true] small{color:#cfe2f0}
+.steps time{font:600 14px Inter,sans-serif;color:var(--mute);white-space:nowrap}
+.steps button[aria-current=true] time{color:#7fe0e3}
+.beads{margin-top:20px;background:var(--soft);border-radius:18px;padding:18px 20px}
+.beads p{margin:.3em 0 0;color:var(--mute)}
+@media(max-width:760px){.howto .wrap{grid-template-columns:1fr}.howto .film{justify-self:center}}
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.team{display:grid;gap:14px;margin-top:6px}
+.person{border-inline-start:4px solid var(--teal);padding:4px 0 4px 16px}
+.person b{display:block;font-size:18px}
+.person span{color:var(--mute);font-size:15px}
+.reg{margin-top:26px;background:var(--soft);border-radius:18px;padding:20px}
+.reg dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:10px 0 0}
+.reg dt{color:var(--mute)}.reg dd{margin:0;font-weight:600}
+.todo{color:#b35c00;font-weight:600}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+/* order */
+.order{background:var(--navy);color:#fff}
+.order .lead{color:#cfe2f0}
+.form{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,48px);margin-top:30px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fields .full{grid-column:1/-1}
+label{display:block;font-size:14px;color:#cfe2f0;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid #2d5680;background:#0e3561;color:#fff;font:16px Inter,sans-serif}
+textarea{min-height:90px;resize:vertical}
+.qty{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.qty label{text-align:center;font-weight:700;color:#fff}
+.summary{background:#0e3561;border-radius:18px;padding:22px;border:1px solid #2d5680;align-self:start}
+.summary pre{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;color:#d6e8f5;margin:10px 0 16px;max-height:260px;overflow:auto}
+.summary .row{display:flex;flex-wrap:wrap;gap:10px}
+.msg{font-size:14px;color:#7fe0e3;min-height:1.4em;margin-top:8px}
+@media(max-width:760px){.form{grid-template-columns:1fr}.fields{grid-template-columns:1fr}}
+/* contact + footer */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
+.contact div{background:var(--soft);border-radius:18px;padding:22px}
+.contact p{margin:.4em 0 0;color:var(--mute)}
+.contact .val{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+footer{background:#061a31;color:#a9c0d2;font-size:14px;padding:28px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+.float{position:fixed;inset-inline-end:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.float svg{width:30px;height:30px;color:#05301a}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+ <symbol id="i-knot" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 9h12l-1.5 11h-9zM9 9a3 3 0 0 1 6 0M12 3v3"/></symbol>
+ <symbol id="i-port" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-tag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Main"><div class="wrap">
+ <a class="logo" href="#top"><img src="logo.png" alt="">EasySeal</a>
+ <div class="links"><a href="#sizes">Sizes</a><a href="#howto">How to use</a><a href="#about">Who we are</a><a href="#order">Order</a><a href="#contact">Contact</a></div>
+ <a class="btn wa" id="navWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="seal"></div><div class="wrap">
+ <div>
+  <h1>EasySeal <span>Endobag</span></h1>
+  <p>Sterile, ready-to-use specimen retrieval bags for laparoscopic surgery. Made in Egypt by A.G Medicals.</p>
+  <div class="cta"><a class="btn pri" href="#order">Request a quote</a><a class="btn ghost" href="#sizes">See the sizes</a></div>
+  <ul class="facts">
+   <li><svg><use href="#i-check"/></svg>Sterilized, single use</li>
+   <li><svg><use href="#i-check"/></svg>Four sizes, S to XL</li>
+   <li><svg><use href="#i-check"/></svg>Purse-string closure</li>
+  </ul>
+ </div>
+ <div class="film">
+  <video id="film" src="intro.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="EasySeal Endobag 30-second introduction"></video>
+  <button id="snd" type="button" aria-pressed="false">Sound on</button>
+ </div>
+</div></header>
+
+<section class="band"><div class="wrap">
+ <h2>Built for the operating room</h2>
+ <p class="lead">Designed by an advanced gynecological endoscopy specialist to keep specimens contained from the abdomen to the lab.</p>
+ <div class="why">
+  <div><svg><use href="#i-shield"/></svg><h3>Sterile and ready</h3><p>Supplied sterilized and ready to open on the sterile field.</p></div>
+  <div><svg><use href="#i-knot"/></svg><h3>Purse-string seal</h3><p>A drawstring closes the bag fully before it is withdrawn.</p></div>
+  <div><svg><use href="#i-port"/></svg><h3>Through the port</h3><p>Medium passes a 5 mm port with over 70 cm of thread left outside the trocar.</p></div>
+  <div><svg><use href="#i-tag"/></svg><h3>Low cost</h3><p>Hospital-grade quality at a price that suits routine use.</p></div>
+ </div>
+</div></section>
+
+<section class="sizes band" id="sizes"><div class="wrap">
+ <h2>Choose your size</h2>
+ <p class="lead">From lymph-node biopsies to large specimens through the umbilicus.</p>
+ <div class="picker" role="tablist" aria-label="Bag size" id="picker"></div>
+ <div class="panel" role="tabpanel" id="panel" aria-live="polite">
+  <div class="shot"><span class="dims" id="pDims"></span><img id="pImg" alt=""></div>
+  <div>
+   <h3 id="pName"></h3>
+   <p class="sub" id="pSub"></p>
+   <dl class="specs" id="pSpecs"></dl>
+   <a class="btn pri" href="#order" id="pOrder">Order this size</a>
+  </div>
+ </div>
+ <div class="scroll"><table class="compare" aria-label="All sizes compared">
+  <thead><tr><th>Size</th><th>Dimensions</th><th>Introduced through</th><th>Best for</th></tr></thead>
+  <tbody id="cmp"></tbody>
+ </table></div>
+</div></section>
+
+<section class="howto band" id="howto"><div class="wrap">
+ <div class="film">
+  <video id="howVid" src="howto.mp4" poster="howto-poster.jpg" controls playsinline preload="metadata" aria-label="How to use EasySeal Endobag, step by step"></video>
+ </div>
+ <div>
+  <h2>How to use, step by step</h2>
+  <p class="lead">A 1½-minute animated walkthrough. Tap a step to jump straight to it.</p>
+  <ol class="steps" id="steps"></ol>
+  <div class="beads"><h3>Coloured bead = bag size</h3><p>Each bag has a coloured bead at the end of its thread. It stays outside the trocar, so the team can see which size is in use at a glance.</p></div>
+ </div>
+</div></section>
+
+<section class="about band" id="about"><div class="wrap">
+ <div>
+  <h2>Who we are</h2>
+  <p class="lead">A.G Medicals was founded in 2026 to give surgeons in Egypt and the Gulf a reliable endobag at a fair price, developed hand in hand with practising endoscopic surgeons.</p>
+  <div class="reg">
+   <h3>Registration</h3>
+   <dl>
+    <dt>Regulator</dt><dd>Egyptian Drug Authority</dd>
+    <dt>Registration no.</dt><dd class="todo">To be added</dd>
+    <dt>Sterilization</dt><dd class="todo">Method to be added</dd>
+    <dt>Made in</dt><dd>Egypt</dd>
+   </dl>
+  </div>
+ </div>
+ <div class="team">
+  <h3>Vision and production</h3>
+  <div class="person"><b>Dr. Mahmoud El Gezery</b><span>Advanced Gynecological Endoscopy Specialist</span></div>
+  <div class="person"><b>Eng. Ahmed Atef Basiouny</b><span>Owner and CEO, Rising Star Company</span></div>
+  <h3 style="margin-top:12px">Supervised and modified by</h3>
+  <div class="person"><b>Professor Hossam Abdulmageed</b><span>Head of OB/GYN Department, Helwan University</span></div>
+ </div>
+</div></section>
+
+<section class="order band" id="order"><div class="wrap">
+ <h2>Place an order</h2>
+ <p class="lead">Fill in what you need and send it to our sales team on WhatsApp. Hospitals can also request samples for evaluation.</p>
+ <form class="form" id="form" novalidate>
+  <div class="fields">
+   <div><label for="fName">Your name</label><input id="fName" autocomplete="name" required></div>
+   <div><label for="fFac">Hospital or facility</label><input id="fFac" autocomplete="organization" required></div>
+   <div><label for="fCountry">Country</label><select id="fCountry"><option>Egypt</option><option>Bahrain</option><option>Saudi Arabia</option><option>UAE</option><option>Kuwait</option><option>Qatar</option><option>Oman</option><option>Other</option></select></div>
+   <div><label for="fType">Request type</label><select id="fType"><option>Order</option><option>Price quotation</option><option>Samples for evaluation</option></select></div>
+   <div class="full"><label>Quantity (boxes) per size</label><div class="qty" id="qty"></div></div>
+   <div class="full"><label for="fNote">Notes</label><textarea id="fNote" placeholder="Delivery city, LPO number, preferred contact time…"></textarea></div>
+  </div>
+  <div class="summary">
+   <h3>Your message</h3>
+   <pre id="preview"></pre>
+   <div class="row"><a class="btn wa" id="send" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Send on WhatsApp</a><button class="btn ghost" type="button" id="copy">Copy</button></div>
+   <p class="msg" id="msg" role="status"></p>
+  </div>
+ </form>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+ <h2>Contact us</h2>
+ <div class="contact">
+  <div><h3>Sales on WhatsApp</h3><p>Fastest for orders and quotations.</p><p class="val" id="cWa"></p></div>
+  <div><h3>Email</h3><p>For tenders, LPOs and documents.</p><p class="val todo" id="cMail">To be added</p></div>
+  <div><h3>Office</h3><p>A.G Medicals, Egypt</p><p class="val todo">Address to be added</p></div>
+ </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 A.G Medicals · EasySeal Endobag</span><span>For use by qualified healthcare professionals.</span></div></footer>
+<a class="float" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="Chat with sales on WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+{
+// ---- Edit these two lines with your details ----
+const WHATSAPP = "201001909925";            // international format, digits only, e.g. "201001234567"
+const EMAIL = "";               // e.g. "sales@agmedicals.com"
+
+const SIZES=[
+ {k:"S",name:"Small",sub:"Glove-finger endobag",dims:"5 × 8 cm",img:"small.png",port:"5 mm port",use:"Biopsies and lymph nodes",
+  specs:[["Size","5 × 8 cm"],["Shape","Glove-finger"],["Best for","Collecting biopsies and lymph nodes"],["Closure","Purse string for a full seal"]]},
+ {k:"M",name:"Medium",sub:"Standard endobag",dims:"10 × 15 cm",img:"medium.png",port:"5 mm port",use:"Routine specimens",
+  specs:[["Size","10 × 15 cm"],["Introduced through","5 mm port"],["Thread","More than 70 cm stays outside the trocar"],["Closure","Purse string for a full seal"]]},
+ {k:"L",name:"Large",sub:"Extra room, same seal",dims:"25 × 15 cm",img:"large.png",port:"10 mm port",use:"Larger specimens",
+  specs:[["Size","25 × 15 cm"],["Introduced through","10 mm port"],["Capacity","More space with the same purse-string mechanism"],["Closure","Purse string for a full seal"]]},
+ {k:"XL",name:"X-Large",sub:"H.A Endobag",dims:"25 × 25 cm",img:"xl.png",port:"Umbilicus, directly",use:"Bulky specimens",
+  specs:[["Size","25 × 25 cm"],["Introduced through","Directly through the umbilicus"],["Capacity","Most space, same purse-string mechanism"],["Closure","Purse string for a full seal"]]}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const waLink=t=>WHATSAPP?"https://wa.me/"+WHATSAPP+(t?"?text="+encodeURIComponent(t):""):"#contact";
+
+// size picker
+let cur=1;
+$("#picker").innerHTML=SIZES.map((s,i)=>`<button type="button" role="tab" id="t${i}" aria-controls="panel" aria-selected="false" data-i="${i}" title="${esc(s.name)}">${esc(s.k)}</button>`).join("");
+function show(i){
+ cur=i;const s=SIZES[i];
+ document.querySelectorAll("#picker button").forEach((b,j)=>{b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1});
+ $("#panel").setAttribute("aria-labelledby","t"+i);
+ const img=$("#pImg");img.style.opacity=0;setTimeout(()=>{img.src=s.img;img.alt="EasySeal "+s.name+" endobag";img.style.opacity=1},120);
+ $("#pDims").textContent=s.dims;$("#pName").textContent=s.name+" ("+s.k+")";$("#pSub").textContent=s.sub;
+ $("#pSpecs").innerHTML=s.specs.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("");
+}
+$("#picker").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
+$("#picker").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const d=(e.key==="ArrowRight")===(document.dir!=="rtl")?1:-1;const n=(cur+d+SIZES.length)%SIZES.length;show(n);$("#t"+n).focus()});
+$("#pOrder").addEventListener("click",()=>{const q=$("#q"+cur);if(q&&!+q.value)q.value=1;build()});
+$("#cmp").innerHTML=SIZES.map(s=>`<tr><td>${esc(s.name)}</td><td style="white-space:nowrap">${esc(s.dims)}</td><td>${esc(s.port)}</td><td>${esc(s.use)}</td></tr>`).join("");
+show(1);
+
+// order form -> WhatsApp message
+$("#qty").innerHTML=SIZES.map((s,i)=>`<div><label for="q${i}">${esc(s.k)}</label><input id="q${i}" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="${esc(s.name)} boxes"></div>`).join("");
+function text(){
+ const v=id=>$(id).value.trim();
+ const lines=SIZES.map((s,i)=>[s,+$("#q"+i).value||0]).filter(x=>x[1]>0).map(([s,n])=>`• ${s.name} (${s.dims}): ${n} box${n>1?"es":""}`);
+ return ["Hello A.G Medicals, I would like to make a request:","",
+  "Request: "+v("#fType"),"Name: "+(v("#fName")||"—"),"Facility: "+(v("#fFac")||"—"),"Country: "+v("#fCountry"),"",
+  "EasySeal Endobag:",...(lines.length?lines:["• (no sizes selected yet)"]),
+  ...(v("#fNote")?["","Notes: "+v("#fNote")]:[])].join("\n");
+}
+function build(){const t=text();$("#preview").textContent=t;$("#send").href=waLink(t)}
+$("#form").addEventListener("input",build);$("#form").addEventListener("submit",e=>e.preventDefault());
+$("#send").addEventListener("click",e=>{
+ if(!$("#fName").value.trim()||!$("#fFac").value.trim()){e.preventDefault();$("#msg").textContent="Please add your name and facility first.";($("#fName").value.trim()?$("#fFac"):$("#fName")).focus();return}
+ if(!WHATSAPP){e.preventDefault();$("#msg").textContent="WhatsApp number not set yet. Use Copy to send this message.";return}
+ $("#msg").textContent="Opening WhatsApp… press send there to complete your request.";
+});
+$("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(text());$("#msg").textContent="Copied. Paste it into WhatsApp or an email."}catch(err){$("#msg").textContent="Copy is blocked here. Select the message text and copy it."}});
+build();
+
+// contact links
+["#navWa","#floatWa"].forEach(id=>{$(id).href=waLink("Hello A.G Medicals, I have a question about EasySeal Endobag.");if(!WHATSAPP){$(id).removeAttribute("target")}});
+$("#cWa").textContent=WHATSAPP?"+"+WHATSAPP:"Number to be added";if(!WHATSAPP)$("#cWa").classList.add("todo");
+if(EMAIL){$("#cMail").textContent=EMAIL;$("#cMail").classList.remove("todo")}
+
+// how-to chapters
+const STEPS=[
+ [5.5,"Sterile and ready","Supplied sterile, rolled into a slim tube"],
+ [14.5,"The coloured bead","Stays outside the trocar and shows the size"],
+ [24,"Untangle and tighten","Remove excess thread, keep the roll tight"],
+ [36,"Insert through the trocar","Port size by bag, bead stays outside"],
+ [51,"Unroll and open","Opens with a grasper and the gas inside"],
+ [60.5,"Close the purse string","Pull the thread to close the neck"],
+ [70,"Why surgeons prefer it","Long thread outside, no working port lost"]
+];
+const hv=$("#howVid"),fmt=t=>{t=Math.floor(t);return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+$("#steps").innerHTML=STEPS.map(([t,a,b],i)=>`<li><button type="button" data-t="${t}" aria-current="false"><span><b>${esc(a)}</b><small>${esc(b)}</small></span><time>${fmt(t)}</time></button></li>`).join("");
+$("#steps").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;hv.currentTime=+b.dataset.t;hv.play().catch(()=>{})});
+const mark=()=>{let k=0;STEPS.forEach(([t],i)=>{if(hv.currentTime>=t-0.2)k=i});document.querySelectorAll("#steps button").forEach((b,i)=>b.setAttribute("aria-current",i===k))};
+hv.addEventListener("timeupdate",mark);mark();
+
+// video sound toggle
+const v=$("#film"),b=$("#snd");
+b.addEventListener("click",()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}b.textContent=v.muted?"Sound on":"Sound off";b.setAttribute("aria-pressed",!v.muted)});
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause()}
+}
+</script>
+</body>
+</html>
