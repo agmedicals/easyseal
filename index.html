@@ -176,7 +176,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   <div class="cta"><a class="btn pri" href="#order">Request a quote</a><a class="btn ghost" href="#sizes">See the sizes</a></div>
   <ul class="facts">
    <li><svg><use href="#i-check"/></svg>Sterilized, single use</li>
-   <li><svg><use href="#i-check"/></svg>Four sizes, S to XL</li>
+   <li><svg><use href="#i-check"/></svg>Four sizes, XS to L</li>
    <li><svg><use href="#i-check"/></svg>Purse-string closure</li>
   </ul>
  </div>
@@ -192,7 +192,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
  <div class="why">
   <div><svg><use href="#i-shield"/></svg><h3>Sterile and ready</h3><p>Supplied sterilized and ready to open on the sterile field.</p></div>
   <div><svg><use href="#i-knot"/></svg><h3>Purse-string seal</h3><p>A drawstring closes the bag fully before it is withdrawn.</p></div>
-  <div><svg><use href="#i-port"/></svg><h3>Through the port</h3><p>Medium passes a 5 mm port with over 70 cm of thread left outside the trocar.</p></div>
+  <div><svg><use href="#i-port"/></svg><h3>Through the port</h3><p>The Small bag passes a 5 mm port with over 70 cm of thread left outside the trocar.</p></div>
   <div><svg><use href="#i-tag"/></svg><h3>Low cost</h3><p>Hospital-grade quality at a price that suits routine use.</p></div>
  </div>
 </div></section>
@@ -222,7 +222,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   </div>
   <div>
    <h2>See it in 3D</h2>
-   <p class="lead">The Small bag, 5 × 10 cm, in clear film with its cotton purse-string thread. Turn it around and see it packed, open and closed.</p>
+   <p class="lead">The X-Small bag, 5 × 10 cm, in clear film with its cotton purse-string thread. Turn it around and see it packed, open and closed.</p>
    <div class="seg" role="group" aria-label="Bag state">
     <button type="button" data-s="flat" aria-pressed="false">As packed</button>
     <button type="button" data-s="open" aria-pressed="true">Open</button>
@@ -255,8 +255,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
    <h3>Registration</h3>
    <dl>
     <dt>Regulator</dt><dd>Egyptian Drug Authority</dd>
-    <dt>Registration no.</dt><dd class="todo">To be added</dd>
-    <dt>Sterilization</dt><dd class="todo">Method to be added</dd>
     <dt>Made in</dt><dd>Egypt</dd>
    </dl>
   </div>
@@ -298,7 +296,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
  <div class="contact">
   <div><h3>Sales on WhatsApp</h3><p>Fastest for orders and quotations.</p><p class="val" id="cWa"></p></div>
   <div><h3>Email</h3><p>For tenders, LPOs and documents.</p><p class="val todo" id="cMail">To be added</p></div>
-  <div><h3>Office</h3><p>A.G Medicals, Egypt</p><p class="val todo">Address to be added</p></div>
  </div>
 </div></section>
 
@@ -309,16 +306,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 {
 // ---- Edit these two lines with your details ----
 const WHATSAPP = "201001909925";            // international format, digits only, e.g. "201001234567"
-const EMAIL = "";               // e.g. "sales@agmedicals.com"
+const EMAIL = "agmedicals26@gmail.com";               // e.g. "sales@agmedicals.com"
 
 const SIZES=[
- {k:"S",name:"Small",sub:"Glove-finger endobag",dims:"5 × 10 cm",img:"small.png",port:"5 mm port",use:"Biopsies and lymph nodes",
+ {k:"XS",name:"X-Small",sub:"Glove-finger endobag",dims:"5 × 10 cm",img:"small.png",port:"5 mm port",use:"Biopsies and lymph nodes",
   specs:[["Size","5 × 10 cm"],["Shape","Glove-finger"],["Best for","Collecting biopsies and lymph nodes"],["Closure","Purse string for a full seal"]]},
- {k:"M",name:"Medium",sub:"Standard endobag",dims:"10 × 15 cm",img:"medium.png",port:"5 mm port",use:"Routine specimens",
+ {k:"S",name:"Small",sub:"Standard endobag",dims:"10 × 15 cm",img:"medium.png",port:"5 mm port",use:"Routine specimens",
   specs:[["Size","10 × 15 cm"],["Introduced through","5 mm port"],["Thread","More than 70 cm stays outside the trocar"],["Closure","Purse string for a full seal"]]},
- {k:"L",name:"Large",sub:"Extra room, same seal",dims:"25 × 15 cm",img:"large.png",port:"10 mm port",use:"Larger specimens",
+ {k:"M",name:"Medium",sub:"Extra room, same seal",dims:"25 × 15 cm",img:"large.png",port:"10 mm port",use:"Larger specimens",
   specs:[["Size","25 × 15 cm"],["Introduced through","10 mm port"],["Capacity","More space with the same purse-string mechanism"],["Closure","Purse string for a full seal"]]},
- {k:"XL",name:"X-Large",sub:"H.A Endobag",dims:"25 × 25 cm",img:"xl.png",port:"Umbilicus, directly",use:"Bulky specimens",
+ {k:"L",name:"Large",sub:"H.A Endobag",dims:"25 × 25 cm",img:"xl.png",port:"Umbilicus, directly",use:"Bulky specimens",
   specs:[["Size","25 × 25 cm"],["Introduced through","Directly through the umbilicus"],["Capacity","Most space, same purse-string mechanism"],["Closure","Purse string for a full seal"]]}
 ];
 const $=s=>document.querySelector(s);
@@ -365,7 +362,7 @@ build();
 // contact links
 ["#navWa","#floatWa"].forEach(id=>{$(id).href=waLink("Hello A.G Medicals, I have a question about EasySeal Endobag.");if(!WHATSAPP){$(id).removeAttribute("target")}});
 $("#cWa").textContent=WHATSAPP?"+"+WHATSAPP:"Number to be added";if(!WHATSAPP)$("#cWa").classList.add("todo");
-if(EMAIL){$("#cMail").textContent=EMAIL;$("#cMail").classList.remove("todo")}
+if(EMAIL){const m=$("#cMail");m.textContent="";const l=document.createElement("a");l.href="mailto:"+EMAIL;l.textContent=EMAIL;m.appendChild(l);m.classList.remove("todo")}
 
 // how-to chapters
 const STEPS=[
